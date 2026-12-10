@@ -3,73 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formulario para reportar un animal que necesita rescate">
   <title>Reportar animal | Sistema de Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-    <nav aria-label="Menú principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="reportar.html">Reportar animal</a></li>
-        <li><a href="rescates.html">Casos registrados</a></li>
-      </ul>
-    </nav>
+  <header class="cabecera">
+    <div class="cabecera__interior">
+      <div class="cabecera__marca">
+        <img src="assets/img/logo.svg" alt="Logo del refugio: huella de animal" width="64" height="64">
+        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+      </div>
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="reportar.html" aria-current="page">Reportar animal</a></li>
+          <li><a href="rescates.html">Casos registrados</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section>
       <h2>Reportar un animal rescatado</h2>
-      <form action="rescates.html" method="get">
+      <form class="formulario" action="rescates.html" method="get">
 
         <fieldset>
           <legend>Datos del caso</legend>
-          <p>
-            <label for="titulo">Título del caso o nombre provisional *</label><br>
-            <input type="text" id="titulo" name="titulo" required minlength="3">
-          </p>
-          <p>
-            <label for="categoria">Categoría *</label><br>
-            <select id="categoria" name="categoria" required>
+          <div class="campo">
+            <label for="titulo">Título del caso o nombre provisional *</label>
+            <input class="input" type="text" id="titulo" name="titulo" required minlength="3">
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoría *</label>
+            <select class="select" id="categoria" name="categoria" required>
               <option value="">-- Seleccione --</option>
               <option value="perro">Perros</option>
               <option value="gato">Gatos</option>
               <option value="fauna-silvestre">Fauna Silvestre</option>
             </select>
-          </p>
+          </div>
         </fieldset>
 
         <fieldset>
           <legend>Nivel de urgencia médica *</legend>
-          <p>
+          <div class="opcion-radio">
             <input type="radio" id="alta" name="urgencia" value="alta" required>
-            <label for="alta">Alta</label>
-          </p>
-          <p>
+            <label for="alta"><span class="badge badge-alta">Alta</span></label>
+          </div>
+          <div class="opcion-radio">
             <input type="radio" id="media" name="urgencia" value="media">
-            <label for="media">Media</label>
-          </p>
-          <p>
+            <label for="media"><span class="badge badge-media">Media</span></label>
+          </div>
+          <div class="opcion-radio">
             <input type="radio" id="baja" name="urgencia" value="baja">
-            <label for="baja">Baja</label>
-          </p>
+            <label for="baja"><span class="badge badge-baja">Baja</span></label>
+          </div>
         </fieldset>
 
-        <p>
-          <label for="descripcion">Descripción del estado en que se encontró *</label><br>
-          <textarea id="descripcion" name="descripcion" rows="6" cols="50" required></textarea>
-        </p>
+        <div class="campo">
+          <label for="descripcion">Descripción del estado en que se encontró *</label>
+          <textarea class="textarea" id="descripcion" name="descripcion" rows="6" required></textarea>
+        </div>
 
-        <p>
-          <button type="submit">Enviar reporte</button>
-          <button type="reset">Limpiar</button>
-        </p>
+        <div class="acciones">
+          <button class="btn btn-primario" type="submit">Enviar reporte</button>
+          <button class="btn btn-peligro" type="reset">Limpiar</button>
+        </div>
       </form>
     </section>
   </main>
 
-  <footer>
-    <p><small>&copy; 2026 Su nombre - UTM Online. Proyecto académico.</small></p>
+  <footer class="pie">
+    <p>Contacto: <a href="mailto:refugio@example.com">refugio@example.com</a> | Tel. 04-000-0000</p>
+    <p><small>&copy; 2026 Diego Mauricio Miranda Zambrano - UTM Online. Proyecto académico.</small></p>
   </footer>
 </body>
 </html>
